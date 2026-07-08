@@ -1,14 +1,14 @@
 window.SiteData = Object.freeze({
     // Contatos e Redes Sociais
     whatsappLinkVinculo: "https://wa.me/558386881429?text=Ol%C3%A1%2C%20vim%20do%20site%20da%20C%C3%B3rtex%20e%20tenho%20interesse%20em%20fazer%20o%20site%20da%20minha%20empresa%20para%20divulgar%20meu%20neg%C3%B3cio%20e%20vender%20mais%20na%20internet.",
-    mensagemCliente: "Olá! Vim pelo site da UNIC Bonés e gostaria de um orçamento para bonés personalizados.",
-    numeroCliente: "5584996215534",
-    email: "unicbones@gmail.com",
-    instagramLink: "https://www.instagram.com/unicbones/",
-    instagramArroba: "@unicbones",
+    mensagemCliente: "Olá! Vim pelo site da AFA Bonés e gostaria de um orçamento para bonés personalizados.",
+    numeroCliente: "5584996141068",
+    email: "afabones01@gmail.com",
+    instagramLink: "https://www.instagram.com/afa.bones/",
+    instagramArroba: "@afa.bones",
     
     // Empresa
-    nomeEmpresa: "Unic Bonés",
+    nomeEmpresa: "AFA Bonés",
     cnpj: "62.779.125/0001-19",
     enderecoEmpresa: "Rua Aristides Alves de Moura, Serra Negra do Norte, RN, Brasil",
     linkRotaMaps: "https://maps.app.goo.gl/ijcBYPv95zXH9V6F8",

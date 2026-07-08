@@ -9,6 +9,7 @@
   --color-light-gray: #f3f4f6;
   --color-pure-white: #ffffff;
   --color-border-gray: #e5e7eb;
+  --color-success-green: #1EBE5D;
 
   /* Mapeamento Semântico para o Layout */
   --color-brand: var(--color-afa-red);
@@ -20,20 +21,33 @@
   --color-border: var(--color-border-gray);
 }
 
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-/* Cria o movimento suave de subir, descer e dar uma leve rotacionada */
-  @keyframes flutuar {
-    0% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-10px) rotate(2deg); }
-    100% { transform: translateY(0px) rotate(0deg); }
-  }
-  
-  /* Aplica a animação */
-  .anima-flutuar {
-    animation: flutuar 4s ease-in-out infinite;
-  }
-  
-  /* A mesma animação, mas com atraso para as duas imagens não balançarem iguais */
-  .anima-flutuar-atraso {
-    animation: flutuar 4s ease-in-out 2s infinite;
-  }
+.animate-drop {
+  opacity: 0;
+  animation: fadeInDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+
+  @keyframes scroll-text {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .animate-scroll {
+      animation: scroll-text 13s linear infinite;
+    }

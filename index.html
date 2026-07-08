@@ -17,122 +17,249 @@
   <script type="module" src="/src/js/faqService.js"></script>
   <script type="module" src="/src/js/reviewsService.js"></script>
   <script type="module" src="/src/js/loadCarrossel.js"></script>
+  <script type="module" src="/src/js/animation.js"></script>
 </head>
 
 <body class="min-h-screen relative">
+  <div
+    class="relative w-full h-10 bg-success-green text-pure-white text-sm md:text-base py-2 flex items-center z-[60] overflow-hidden shadow-sm">
 
-  <header x-data="{ isOpen: false }" class="bg-border-gray shadow-md fixed w-full z-50">
-      <nav class="container mx-auto px-6 py-3">
-          
-          <!-- LAYOUT DESKTOP -->
-          <div class="hidden md:flex items-center justify-between relative h-10">
+    <div class="flex animate-scroll whitespace-nowrap gap-15 px-10">
 
-            <!-- Contato na Direita (Texto Simples) -->
-              <div class="flex-1 flex justify-start">
-                  <a href="https://wa.me/55SEUNUMERO" target="_blank" class="text-gray-800 font-medium hover:text-red-600 transition-colors">
-                      Contato
-                  </a>
-              </div>
-              
-              <!-- Logo Centralizada -->
-              <div class="absolute left-1/2 transform -translate-x-1/2">
-                  <a href="#" class="flex items-center">
-                      <img src="src/img/logo-afa.png" alt="Logo AFA" class="h-10 w-auto hover:opacity-80 transition-opacity">
-                  </a>
-              </div>
-              
-              <!-- Abas na Esquerda -->
-              <div class="flex-1 flex justify-end space-x-8">
-                  <a href="#" class="text-gray-800 font-medium hover:text-red-600 transition-colors">Início</a>
-                  <a href="#produtos" class="text-gray-800 font-medium hover:text-red-600 transition-colors">Produtos</a>
-                  <a href="#FAQ" class="text-gray-800 font-medium hover:text-red-600 transition-colors">FAQ</a>
-              </div>
-          </div>
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+        </svg>
+        <span><strong class="font-bold">Frete grátis</strong> acima de 100 peças</span>
+      </div>
 
-          <!-- LAYOUT MOBILE -->
-          <div class="md:hidden flex justify-between items-center">
-              
-              <!-- Logo Mobile -->
-              <div class="flex items-center">
-                  <a href="#" class="flex items-center">
-                      <img src="src/img/logo-afa.png" alt="Logo AFA" class="h-9 w-auto">
-                  </a>
-              </div>
-              
-              <!-- Botão Hamburguer -->
-              <div class="flex items-center">
-                  <button @click="isOpen = !isOpen" class="outline-none mobile-menu-button">
-                      <svg class="w-7 h-7 text-gray-800 hover:text-red-600 transition-colors"
-                          x-show="!isOpen"
-                          fill="none"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor">
-                          <path d="M4 6h16M4 12h16M4 18h16"></path>
-                      </svg>
-                      <svg class="w-7 h-7 text-gray-800 hover:text-red-600 transition-colors"
-                          x-show="isOpen"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                      </svg>
-                  </button>
-              </div>
-              
-          </div>
-          
-          <!-- MENU MOBILE EXPANDIDO -->
-          <div x-show="isOpen" class="md:hidden mt-4 pb-4 space-y-2">
-              <a href="#" @click="isOpen = false" class="block py-2.5 px-4 text-base font-medium text-gray-800 hover:bg-red-50 hover:text-red-600 rounded transition duration-200">
-                  Início
-              </a>
-              <a href="#produtos" @click="isOpen = false" class="block py-2.5 px-4 text-base font-medium text-gray-800 hover:bg-red-50 hover:text-red-600 rounded transition duration-200">
-                  Produtos
-              </a>
-              <a href="#FAQ" @click="isOpen = false" class="block py-2.5 px-4 text-base font-medium text-gray-800 hover:bg-red-50 hover:text-red-600 rounded transition duration-200">
-                  FAQ
-              </a>
-          </div>
-          
-      </nav>
-  </header>
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+        </svg>
+        <span><strong class="font-bold">Frete grátis</strong> acima de 100 peças</span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+        </svg>
+        <span><strong class="font-bold">Frete grátis</strong> acima de 100 peças</span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+        </svg>
+        <span><strong class="font-bold">Frete grátis</strong> acima de 100 peças</span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+        </svg>
+        <span><strong class="font-bold">Frete grátis</strong> acima de 100 peças</span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+        </svg>
+        <span><strong class="font-bold">Frete grátis</strong> acima de 100 peças</span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+        </svg>
+        <span><strong class="font-bold">Frete grátis</strong> acima de 100 peças</span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+        </svg>
+        <span><strong class="font-bold">Frete grátis</strong> acima de 100 peças</span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+        </svg>
+        <span><strong class="font-bold">Frete grátis</strong> acima de 100 peças</span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+        </svg>
+        <span><strong class="font-bold">Frete grátis</strong> acima de 100 peças</span>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+        </svg>
+        <span><strong class="font-bold">Frete grátis</strong> acima de 100 peças</span>
+      </div>
+
+    </div>
+  </div>
+
+  <header x-data="{ isOpen: false }" class="bg-white/80 backdrop-blur-md border-b border-gray-100 shadow-sm sticky top-0 w-full z-50 transition-all duration-300">
+  <nav class="container mx-auto px-6 py-4"> <!-- Aumentei levemente o py de 3.5 para 4 para dar espaço às fontes maiores -->
+
+    <div class="hidden md:flex items-center justify-between relative h-10">
+
+      <!-- Espaço vazio na esquerda para equilibrar o centro -->
+      <div class="w-32"></div>
+
+      <!-- Links de Navegação Centralizados (Aumentado para text-base lg:text-lg font-bold) -->
+      <div class="flex items-center space-x-10 lg:space-x-12">
+        <a href="#" class="group relative text-gray-800 font-bold text-base lg:text-md tracking-wide hover:text-red-600 transition-colors py-1">
+          Início
+          <span class="absolute inset-x-0 bottom-0 h-0.5 bg-red-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></span>
+        </a>
+        <a href="#produtos" class="group relative text-gray-800 font-bold text-base lg:text-md tracking-wide hover:text-red-600 transition-colors py-1">
+          Produtos
+          <span class="absolute inset-x-0 bottom-0 h-0.5 bg-red-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></span>
+        </a>
+        <a href="#marcas" class="group relative text-gray-800 font-bold text-base lg:text-md tracking-wide hover:text-red-600 transition-colors py-1">
+          Parceiros
+          <span class="absolute inset-x-0 bottom-0 h-0.5 bg-red-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></span>
+        </a>
+        <a href="#FAQ" class="group relative text-gray-800 font-bold text-base lg:text-md tracking-wide hover:text-red-600 transition-colors py-1">
+          FAQ
+          <span class="absolute inset-x-0 bottom-0 h-0.5 bg-red-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"></span>
+        </a>
+      </div>
+
+      <!-- Botão de Contato na Direita (Invertido: Vermelho -> Branco no Hover) -->
+      <div class="flex justify-end w-32">
+        <a href="https://wa.me/55SEUNUMERO" target="_blank"
+          class="inline-flex items-center gap-1.5 bg-red-600 text-white border-2 border-red-600 hover:bg-white hover:text-red-600 font-extrabold px-5 py-2 rounded-full text-xs uppercase tracking-wider transition-all duration-300 shadow-sm hover:shadow-md">
+          <span>Contato</span>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- LAYOUT MOBILE                                             -->
+    <!-- ========================================================= -->
+    <div class="md:hidden flex justify-between items-center h-10">
+
+      <!-- Logo Mobile -->
+      <div class="flex items-center">
+        <a href="#" class="flex items-center">
+          <img src="src/img/logo-afa.png" alt="Logo AFA" class="h-9 w-auto">
+        </a>
+      </div>
+
+      <!-- Botão Hamburguer -->
+      <div class="flex items-center">
+        <button @click="isOpen = !isOpen" aria-label="Abrir Menu" class="outline-none p-1 text-gray-800 hover:text-red-600 focus:outline-none transition-colors">
+          <svg class="w-7 h-7" x-show="!isOpen" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg class="w-7 h-7" x-show="isOpen" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MENU MOBILE EXPANDIDO                                     -->
+    <!-- ========================================================= -->
+    <div x-show="isOpen" 
+         x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="opacity-0 -translate-y-2"
+         x-transition:enter-end="opacity-100 translate-y-0"
+         x-transition:leave="transition ease-in duration-150"
+         x-transition:leave-start="opacity-100 translate-y-0"
+         x-transition:leave-end="opacity-0 -translate-y-2"
+         class="md:hidden mt-4 pt-3 pb-4 space-y-2 border-t border-gray-100">
+      
+      <a href="#" @click="isOpen = false"
+        class="block py-2.5 px-4 text-base font-bold text-gray-800 hover:bg-red-50 hover:text-red-600 rounded-xl transition duration-200">
+        Início
+      </a>
+      <a href="#produtos" @click="isOpen = false"
+        class="block py-2.5 px-4 text-base font-bold text-gray-800 hover:bg-red-50 hover:text-red-600 rounded-xl transition duration-200">
+        Produtos
+      </a>
+      <a href="#marcas" @click="isOpen = false"
+        class="block py-2.5 px-4 text-base font-bold text-gray-800 hover:bg-red-50 hover:text-red-600 rounded-xl transition duration-200">
+        Parceiros
+      </a>
+      <a href="#FAQ" @click="isOpen = false"
+        class="block py-2.5 px-4 text-base font-bold text-gray-800 hover:bg-red-50 hover:text-red-600 rounded-xl transition duration-200">
+        FAQ
+      </a>
+      
+      <!-- Botão de Contato no Mobile (Mesmo comportamento de cor) -->
+      <div class="pt-2 px-2">
+        <a href="https://wa.me/55SEUNUMERO" target="_blank"
+          class="flex items-center justify-center gap-2 w-full bg-red-600 border-2 border-red-600 hover:bg-white hover:text-red-600 text-white font-extrabold py-3 px-4 rounded-xl text-center transition duration-300 shadow-sm">
+          <span>Chamar no WhatsApp</span>
+        </a>
+      </div>
+      
+    </div>
+
+  </nav>
+</header>
 
   <section class="relative w-full h-screen flex items-center overflow-hidden">
-    <!-- Vídeo de fundo escurecido -->
-    <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover z-0 brightness-40">
-      <source src="src/img/banner.mp4" type="video/mp4" />
-    </video>
+
+    <img src="src/img/banner.png" alt=""
+      class="absolute inset-0 w-full h-full object-cover object-top z-0 brightness-30">
 
     <div class="relative container mx-auto px-4 flex items-center justify-start h-full min-h-72 md:min-h-screen z-10">
       <div class="max-w-2xl mt-16 md:mt-0 md:pt-20 lg:pt-0">
 
         <!-- Avisos Redondos (Badges) -->
         <div class="flex flex-wrap gap-3 mb-6">
-          <!-- Badge Cinza -->
-          <span
-            class="inline-flex items-center bg-charcoal-gray text-pure-white px-4 py-1.5 rounded-full text-sm font-semibold">
-            +de 15000 pedidos fechados
-          </span>
 
           <!-- Badge Vermelho com Foguinho -->
           <span
-            class="inline-flex items-center gap-1 bg-afa-red text-pure-white px-4 py-1.5 rounded-full text-sm font-semibold">
-            ofertas exclusivas
+            class="inline-flex items-center gap-1 bg-success-green text-pure-white px-4 py-1.5 rounded-full text-sm font-semibold">
+            + de 1.2M bonés fabricados
           </span>
         </div>
 
         <!-- Título principal com o 'bonés exclusivos' em vermelho -->
-        <h1 class="text-pure-white text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-4">
-          Transformando sua marca em <br> <span class="text-afa-red">bonés exclusivos</span>
+        <h1 class="uppercase text-pure-white text-3xl md:text-5xl lg:text-6xl font-bold leading-none mb-4">
+          <span class="text-afa-red">Fabricação própria</span> e envio para todo o Brasil
         </h1>
 
         <!-- Subtítulo -->
         <p class="text-light-gray text-xl md:text-2xl mb-8">
-          Personalização de alta qualidade. Atendemos empresas de todo o Brasil com excelência.
+          Personalização de alta qualidade. Seja empresas, eventos, revendores e marcas.
         </p>
 
         <!-- Grupo de Botões -->
@@ -140,14 +267,8 @@
 
           <!-- Botão WhatsApp em vermelho -->
           <a href="#"
-            class="inline-block bg-afa-red hover:bg-afa-dark-red text-pure-white font-bold px-8 py-4 rounded-full transition text-lg text-center">
-            Chame no WhatsApp
-          </a>
-
-          <!-- Botão Produtos -->
-          <a href="#"
-            class="inline-block bg-transparent border-2 border-pure-white hover:bg-pure-white hover:text-afa-black text-pure-white font-bold px-8 py-4 rounded-full transition text-lg text-center">
-            Nossos Produtos
+            class="inline-block bg-success-green hover:bg-success-green/90 text-pure-white font-bold px-8 py-4 rounded-full transition text-lg text-center">
+            ORÇAMENTO GRATUITO
           </a>
 
         </div>
@@ -156,89 +277,233 @@
   </section>
 
   <!-- Seção de Produtos -->
-  <section class="py-20 bg-gray-50" id="produtos">
-    <div class="container mx-auto px-4">
+  <section class="py-20 bg-gray-50 relative overflow-hidden" id="produtos" x-data="animarAoRolar()">
+    <div class="container mx-auto px-4 relative">
 
-      <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-industrial-black mb-4">Nossos Produtos</h2>
+      <div class="text-center mb-16 transition-all duration-300" :class="visible ? 'animate-drop' : 'opacity-0'"
+        style="animation-delay: 150ms;">
+        <h2 class="uppercase text-3xl md:text-4xl font-bold tracking-tight text-industrial-black mb-4">
+          Nossos Produtos
+        </h2>
         <p class="text-gray-600 text-lg">Escolha o modelo ideal para estampar a sua marca</p>
       </div>
 
-      <div id="produtos-carousel"
-        class="flex md:grid overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto pb-8 md:pb-0 hide-scrollbar pt-4">
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-12 transition-all duration-300"
+        :class="visible ? 'animate-drop' : 'opacity-0'" style="animation-delay: 400ms;">
+
+        <button id="btn-prev" aria-label="Anterior"
+          class="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white shadow-xl border border-gray-100 flex items-center justify-center text-gray-800 hover:text-red-600 hover:scale-110 hover:bg-red-50 transition-all duration-300 focus:outline-none -ml-2 sm:-ml-5">
+          <svg class="w-6 h-6 stroke-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+          </svg>
+        </button>
+
+        <div id="produtos-carousel" style="scrollbar-width: none; -ms-overflow-style: none;"
+          class="flex overflow-x-auto snap-x snap-mandatory gap-6 md:gap-8 pb-10 pt-6 scroll-smooth [&::-webkit-scrollbar]:hidden">
+        </div>
+
+        <button id="btn-next" aria-label="Próximo"
+          class="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white shadow-xl border border-gray-100 flex items-center justify-center text-gray-800 hover:text-red-600 hover:scale-110 hover:bg-red-50 transition-all duration-300 focus:outline-none -mr-2 sm:-mr-5">
+          <svg class="w-6 h-6 stroke-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
 
       </div>
+
     </div>
   </section>
 
-  <section class="py-20 bg-white" id="FAQ">
+
+  <!-- Seção FAQ -->
+  <section class="py-20 bg-white overflow-hidden" id="FAQ" x-data="animarAoRolar()">
     <div class="bg-white py-24 sm:py-32 lg:py-40">
       <div class="mx-auto max-w-7xl px-6 lg:px-8">
-        <div class="lg:grid lg:grid-cols-12 lg:gap-8">
 
-          <div class="lg:col-span-5 flex flex-col">
-            <h2 class="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">Perguntas Frequentes</h2>
-            <p class="mt-6 text-base leading-7 text-gray-600 mb-12">
+        <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-center">
+
+          <div class="lg:col-span-5 flex flex-col transition-all duration-300"
+            :class="visible ? 'animate-drop' : 'opacity-0'" style="animation-delay: 100ms;">
+
+            <h2 class="uppercase text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+              Perguntas Frequentes
+            </h2>
+
+            <p class="mt-6 text-base leading-7 text-gray-600">
               Ainda tem alguma dúvida?
               <a href="https://wa.me/55SEUNUMERO" target="_blank"
-                class="font-semibold text-red-600 hover:text-red-700 transition-colors">Chame no WhatsApp</a>.
+                class="font-semibold text-red-600 hover:text-red-700 transition-colors underline decoration-red-600/30 hover:decoration-red-600">
+                Chame no WhatsApp
+              </a>.
             </p>
+          </div>
 
-            <div class="relative w-68 h-76 lg:w-100 lg:h-110 mx-auto lg:mx-0 mt-5">
+          <div class="mt-12 lg:col-span-7 lg:mt-0" x-data="{ active: 0 }">
+            <div class="divide-y divide-gray-100 border-t border-b border-gray-100">
 
-              <div class="absolute top-0 left-0 anima-flutuar">
-                <img src="src/img/mulher.png" alt="Boné Principal"
-                  class="w-56 lg:w-90 h-auto drop-shadow-xl transition-transform duration-300 hover:scale-110">
+              <div class="py-6" :class="visible ? 'animate-drop' : 'opacity-0'" style="animation-delay: 250ms;">
+                <button @click="active = (active === 1 ? null : 1)"
+                  class="flex w-full items-center justify-between text-left focus:outline-none group">
+                  <span
+                    class="text-lg md:text-xl font-semibold text-gray-900 group-hover:text-red-600 transition-colors pr-4">
+                    Posso pedir com menos unidades do que a quantidade mínima?
+                  </span>
+                  <span
+                    class="ml-6 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-50 group-hover:bg-red-50 transition-colors">
+                    <svg class="h-4 w-4 text-gray-500 transition-transform duration-300 ease-in-out"
+                      :class="active === 1 ? '-rotate-180 text-red-600' : ''" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </span>
+                </button>
+                <div class="grid transition-all duration-300 ease-in-out text-gray-600"
+                  :class="active === 1 ? 'grid-rows-[1fr] opacity-100 mt-4' : 'grid-rows-[0fr] opacity-0 mt-0'">
+                  <div class="overflow-hidden text-base leading-7 pr-8">
+                    Nossa quantidade mínima existe para garantirmos o melhor custo-benefício e a máxima qualidade na
+                    personalização para você. Por envolver custos de maquinário e preparação, não conseguimos produzir
+                    abaixo da quantidade estipulada em cada modelo.
+                  </div>
+                </div>
               </div>
 
-              <div class="absolute -bottom-4 -right-4 lg:-bottom-8 lg:-right-8 anima-flutuar-atraso z-10">
-                <img src="src/img/bones.png" alt="Detalhe do Boné"
-                  class="w-36 lg:w-56 h-auto drop-shadow-2xl transition-transform duration-300 hover:scale-110">
+              <div class="py-6" :class="visible ? 'animate-drop' : 'opacity-0'" style="animation-delay: 400ms;">
+                <button @click="active = (active === 2 ? null : 2)"
+                  class="flex w-full items-center justify-between text-left focus:outline-none group">
+                  <span
+                    class="text-lg md:text-xl font-semibold text-gray-900 group-hover:text-red-600 transition-colors pr-4">
+                    Quanto tempo demora a entrega?
+                  </span>
+                  <span
+                    class="ml-6 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-50 group-hover:bg-red-50 transition-colors">
+                    <svg class="h-4 w-4 text-gray-500 transition-transform duration-300 ease-in-out"
+                      :class="active === 2 ? '-rotate-180 text-red-600' : ''" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </span>
+                </button>
+                <div class="grid transition-all duration-300 ease-in-out text-gray-600"
+                  :class="active === 2 ? 'grid-rows-[1fr] opacity-100 mt-4' : 'grid-rows-[0fr] opacity-0 mt-0'">
+                  <div class="overflow-hidden text-base leading-7 pr-8">
+                    O prazo de produção costuma levar em média de 15 a 20 dias úteis após a aprovação do layout virtual.
+                    O tempo da entrega em si dependerá do seu CEP e da transportadora escolhida na hora de fechar o
+                    pedido.
+                  </div>
+                </div>
+              </div>
+
+              <div class="py-6" :class="visible ? 'animate-drop' : 'opacity-0'" style="animation-delay: 550ms;">
+                <button @click="active = (active === 3 ? null : 3)"
+                  class="flex w-full items-center justify-between text-left focus:outline-none group">
+                  <span
+                    class="text-lg md:text-xl font-semibold text-gray-900 group-hover:text-red-600 transition-colors pr-4">
+                    Vocês enviam para todo o Brasil?
+                  </span>
+                  <span
+                    class="ml-6 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-50 group-hover:bg-red-50 transition-colors">
+                    <svg class="h-4 w-4 text-gray-500 transition-transform duration-300 ease-in-out"
+                      :class="active === 3 ? '-rotate-180 text-red-600' : ''" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </span>
+                </button>
+                <div class="grid transition-all duration-300 ease-in-out text-gray-600"
+                  :class="active === 3 ? 'grid-rows-[1fr] opacity-100 mt-4' : 'grid-rows-[0fr] opacity-0 mt-0'">
+                  <div class="overflow-hidden text-base leading-7 pr-8">
+                    Sim! Atendemos empresas de todos os estados do Brasil. Nossos produtos são embalados com todo o
+                    cuidado para chegarem em perfeitas condições até a porta do seu negócio.
+                  </div>
+                </div>
+              </div>
+
+              <div class="py-6" :class="visible ? 'animate-drop' : 'opacity-0'" style="animation-delay: 700ms;">
+                <button @click="active = (active === 4 ? null : 4)"
+                  class="flex w-full items-center justify-between text-left focus:outline-none group">
+                  <span
+                    class="text-lg md:text-xl font-semibold text-gray-900 group-hover:text-red-600 transition-colors pr-4">
+                    Como envio a minha logo para personalização?
+                  </span>
+                  <span
+                    class="ml-6 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-50 group-hover:bg-red-50 transition-colors">
+                    <svg class="h-4 w-4 text-gray-500 transition-transform duration-300 ease-in-out"
+                      :class="active === 4 ? '-rotate-180 text-red-600' : ''" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </span>
+                </button>
+                <div class="grid transition-all duration-300 ease-in-out text-gray-600"
+                  :class="active === 4 ? 'grid-rows-[1fr] opacity-100 mt-4' : 'grid-rows-[0fr] opacity-0 mt-0'">
+                  <div class="overflow-hidden text-base leading-7 pr-8">
+                    É super fácil! Durante o atendimento no WhatsApp, nós solicitaremos a sua logomarca (de preferência
+                    em vetor ou arquivo de alta qualidade). Nossa equipe criará um layout virtual mostrando como ficará
+                    o produto, e a produção só começa após a sua aprovação final.
+                  </div>
+                </div>
               </div>
 
             </div>
-          </div>
-
-          <div class="mt-16 lg:col-span-7 lg:mt-0">
-            <dl class="*:border-b *:border-gray-100 *:py-6">
-
-              <div class="first:pt-0 last:border-0 last:pb-0">
-                <dt class="text-xl font-semibold text-gray-900">Posso pedir com menos unidades do que a quantidade
-                  mínima?</dt>
-                <dd class="mt-3 text-base leading-7 text-gray-600">Nossa quantidade mínima existe para garantirmos o
-                  melhor custo-benefício e a máxima qualidade na personalização para você. Por envolver custos de
-                  maquinário e preparação, não conseguimos produzir abaixo da quantidade estipulada em cada modelo.</dd>
-              </div>
-
-              <div class="first:pt-0 last:border-0 last:pb-0">
-                <dt class="text-xl font-semibold text-gray-900">Quanto tempo demora a entrega?</dt>
-                <dd class="mt-3 text-base leading-7 text-gray-600">O prazo de produção costuma levar em média de 15 a 20
-                  dias úteis após a aprovação do layout virtual. O tempo da entrega em si dependerá do seu CEP e da
-                  transportadora escolhida na hora de fechar o pedido.</dd>
-              </div>
-
-              <div class="first:pt-0 last:border-0 last:pb-0">
-                <dt class="text-xl font-semibold text-gray-900">Vocês enviam para todo o Brasil?</dt>
-                <dd class="mt-3 text-base leading-7 text-gray-600">Sim! Atendemos empresas de todos os estados do
-                  Brasil. Nossos produtos são embalados com todo o cuidado para chegarem em perfeitas condições até a
-                  porta do seu negócio.</dd>
-              </div>
-
-              <div class="first:pt-0 last:border-0 last:pb-0">
-                <dt class="text-xl font-semibold text-gray-900">Como envio a minha logo para personalização?</dt>
-                <dd class="mt-3 text-base leading-7 text-gray-600">É super fácil! Durante o atendimento no WhatsApp, nós
-                  solicitaremos a sua logomarca (de preferência em vetor ou arquivo de alta qualidade). Nossa equipe
-                  criará um layout virtual mostrando como ficará o produto, e a produção só começa após a sua aprovação
-                  final.</dd>
-              </div>
-
-            </dl>
           </div>
 
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Seção Parceiros -->
+<!-- Seção Parceiros -->
+<section class="py-10 bg-white overflow-hidden" id="marcas" x-data="animarAoRolar()">
+  <div class="container mx-auto px-4">
+
+    <!-- Card Principal (Com animation-duration: 1.3s para descer devagar) -->
+    <div class="max-w-6xl mx-auto bg-gradient-to-br from-red-600 via-red-700 to-red-900 rounded-3xl shadow-2xl overflow-hidden transition-all duration-500 relative"
+         :class="visible ? 'animate-drop' : 'opacity-0'" 
+         style="animation-duration: 1.3s; animation-delay: 150ms;">
+
+      <!-- Fundo com os fogos se repetindo (Mosaico) -->
+      <div class="absolute inset-0 opacity-15 brightness-0 invert pointer-events-none z-0 bg-[url('/src/img/fogos.png')] bg-repeat bg-[size:300px_300px]"></div>
+
+      <!-- Luz decorativa de fundo -->
+      <div class="absolute -top-24 -left-24 w-96 h-96 bg-red-500/30 rounded-full blur-3xl pointer-events-none z-0"></div>
+
+      <!-- Conteúdo Principal (z-10 para ficar na frente dos fogos) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 p-8 sm:p-12 lg:p-16 items-center relative z-10">
+        
+        <!-- LADO ESQUERDO: Textos -->
+        <div class="lg:col-span-5 text-white flex flex-col justify-center text-center lg:text-left">
+
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-4">
+            Conheça as marcas que já <span class="underline decoration-white/40 decoration-2 underline-offset-4">confiaram na gente</span> para estampar sua identidade.
+          </h2>
+
+          <p class="text-red-100 text-base sm:text-lg mb-8 leading-relaxed opacity-90">
+            De grandes eventos corporativos a marcas conceituadas no mercado, fabricamos bonés de alto padrão feitos sob medida para destacar o seu negócio.
+          </p>
+
+          <div class="flex items-center justify-center lg:justify-start gap-2.5 text-sm font-semibold text-white/90 bg-black/10 py-2.5 px-4 rounded-xl w-fit mx-auto lg:mx-0">
+            + de 500 empresas atendidas no Brasil
+          </div>
+
+        </div>
+
+        <!-- LADO DIREITO: Quadro Branco para a Imagem Única -->
+        <div class="lg:col-span-7 flex items-center justify-center">
+          <div class="bg-white backdrop-blur-sm rounded-2xl p-4 sm:p-6 shadow-2xl border border-white/20 w-full flex items-center justify-center transform hover:scale-[1.02] transition-transform duration-500">
+            
+            <!-- Coloque o caminho da sua imagem final no src abaixo -->
+            <img src="/src/img/logos.JPG" alt="Marcas Parceiras" class="w-full h-auto max-h-[480px] object-contain rounded-xl">
+            
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
 
   <!-- Botão de contato -->
   <a data-href="whatsappLink" target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp"
@@ -258,12 +523,13 @@
     </span>
   </a>
 
-  <!-- Rodapé -->
   <footer class="pt-8 border-t border-white/10 bg-charcoal-gray/10 text-steel-mist">
     <div class="max-w-screen-xl mx-auto mt-8 px-6 sm:px-8 lg:px-16 pt-12 lg:pt-16">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-8">
+
         <div>
-          <div class="flex items-center gap-3 mb-2">
+          <div class="flex items-center gap-3 mb-4">
             <div class="h-18 w-46 bg-brand"
               style="-webkit-mask: url('/src/img/logo-afa.png') top left / contain no-repeat; mask: url('/src/img/logo-afa.png') top left / contain no-repeat;">
             </div>
@@ -271,8 +537,8 @@
           <p class="text-sm leading-6 text-steel-mist/75 mb-6">
             Eleve o nível da sua marca com a <span class="text-brand" data-text="nomeEmpresa">Sua Marca</span>.
             Entregamos
-            bonés
-            personalizados de alto padrão, feitos sob medida para destacar o seu negócio no mercado e impressionar seus
+            bonés personalizados de alto padrão, feitos sob medida para destacar o seu negócio no mercado e impressionar
+            seus
             clientes.
           </p>
           <div class="flex items-center gap-4">
@@ -285,7 +551,7 @@
           </div>
         </div>
 
-        <div class="md:ml-auto md:max-w-[325px] w-full">
+        <div class="md:ml-20 lg:ml-28 w-full">
           <h3 class="text-brand font-semibold text-2xl mb-4">Navegação</h3>
           <ul class="space-y-3 text-sm text-steel-mist/80">
             <li>
@@ -309,63 +575,70 @@
           </ul>
         </div>
 
-        <div>
+        <div class="md:ml-auto w-full">
           <h3 class="text-brand font-semibold text-2xl mb-4">Fale Conosco</h3>
           <ul class="space-y-4 text-sm text-steel-mist/80">
             <li>
               <a data-href="emailLink" target="_blank"
-                class="group flex items-center gap-1 hover:text-brand transition-colors opacity-75 hover:opacity-100 transition-opacity">
-                <div class="h-5 w-5 bg-brand transition-transform duration-300 group-hover:scale-125 relative z-10"
-                  style="
-                          -webkit-mask: url(&quot;src/svg/email-svgrepo-com.svg&quot;)
-                            center/contain no-repeat;
-                          mask: url(&quot;src/svg/email-svgrepo-com.svg&quot;)
-                            center/contain no-repeat;
-                        "></div>
+                class="group flex items-center gap-2 hover:text-brand transition-colors opacity-75 hover:opacity-100">
+                <div class="h-5 w-5 bg-brand shrink-0 transition-transform duration-300 group-hover:scale-125"
+                  style="-webkit-mask: url('src/svg/email-svgrepo-com.svg') center/contain no-repeat; mask: url('src/svg/email-svgrepo-com.svg') center/contain no-repeat;">
+                </div>
                 <span data-text="email">Carregando...</span>
               </a>
             </li>
             <li class="flex items-start gap-2">
               <a data-href="whatsappLink" target="_blank"
-                class="group flex items-center gap-1 hover:text-brand transition-colors opacity-75 hover:opacity-100 transition-opacity">
-                <div class="h-5 w-4.5 bg-brand transition-transform duration-300 relative z-10" style="
-                          -webkit-mask: url(&quot;src/svg/whatsapp-128-svgrepo-com.svg&quot;)
-                            center/contain no-repeat;
-                          mask: url(&quot;src/svg/whatsapp-128-svgrepo-com.svg&quot;)
-                            center/contain no-repeat;
-                        "></div>
+                class="group flex items-center gap-2 hover:text-brand transition-colors opacity-75 hover:opacity-100">
+                <div class="h-5 w-4.5 bg-brand shrink-0 transition-transform duration-300"
+                  style="-webkit-mask: url('src/svg/whatsapp-128-svgrepo-com.svg') center/contain no-repeat; mask: url('src/svg/whatsapp-128-svgrepo-com.svg') center/contain no-repeat;">
+                </div>
                 <span data-text="whatsappNumero">Carregando...</span>
               </a>
             </li>
             <li class="flex items-start gap-2">
               <a data-href="linkRotaMaps" target="_blank"
-                class="group flex items-center gap-1 hover:text-brand transition-colors opacity-75 hover:opacity-100 transition-opacity">
-                <img src="src/svg/pin-svgrepo-com.svg" alt="Ícone" class="w-5 h-5" />
-                <span data-text="enderecoEmpresa" class="w-fit">Carregando...</span>
+                class="group flex items-start gap-2 hover:text-brand transition-colors opacity-75 hover:opacity-100">
+                <img src="src/svg/pin-svgrepo-com.svg" alt="Ícone" class="w-5 h-5 shrink-0 mt-0.5" />
+                <span data-text="enderecoEmpresa" class="w-fit leading-snug">Carregando...</span>
               </a>
             </li>
           </ul>
         </div>
+
       </div>
     </div>
-    <div class="mt-16 md:mt-24 border-t opacity-10"></div>
+
+    <div class="mt-16 md:mt-20 border-t border-black/10"></div>
+
     <div
-      class="max-w-screen-xl py-8 mx-auto px-6 sm:px-8 lg:px-16 flex flex-col md:flex-row gap-2 items-center justify-between text-sm text-steel-mist/60">
-      <p class="mt-4 md:mt-0 opacity-100">
-        Copyright © 2026 <span data-text="nomeEmpresa">Sua Empresa</span>.
-        Todos os direitos reservados.
-      </p>
-      <p class="mt-4 md:mt-0 opacity-100">
-        <span data-text="nomeEmpresa">Nome da Empresa</span> | CNPJ:
-        <span data-text="cnpj">Carregando...</span>
-      </p>
-      <a data-href="whatsappLinkVinculo"
-        class="flex items-end text-steel-mist/60 hover:text-afa-red transition-colors cursor-pointer">
-        <span class="text-sm">Desenvolvido por</span>
-        <div class="h-5 w-20 bg-afa-red ml-1.5 mb-[1px]"
-          style="-webkit-mask: url('src/img/logo_vinculo.png') center/contain no-repeat; mask: url('src/img/logo_vinculo.png') center/contain no-repeat;">
-        </div>
-      </a>
+      class="max-w-screen-xl py-8 mx-auto px-6 sm:px-8 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 lg:gap-8 items-center text-sm text-steel-mist/60 text-center md:text-left">
+
+      <div class="lg:whitespace-nowrap">
+        <p>
+          Copyright © 2026 <span data-text="nomeEmpresa">Sua Empresa</span>. Todos os direitos reservados.
+        </p>
+      </div>
+
+      <div class="md:ml-20 lg:ml-20 w-full lg:whitespace-nowrap">
+        <p>
+          <span data-text="nomeEmpresa">Nome da Empresa</span> | CNPJ: <span data-text="cnpj">Carregando...</span>
+        </p>
+      </div>
+
+      <div class="w-full flex justify-center md:justify-start">
+  <!-- Adicionei group no link para poder animar a logo junto quando passar o mouse -->
+  <a data-href="whatsappLinkVinculo"
+    class="group md:ml-12 lg:ml-12 flex items-center gap-1.5 text-steel-mist/60 hover:text-afa-red transition-colors cursor-pointer">
+    <span>Desenvolvido por</span>
+    
+    <!-- Troquei 'bg-white' por 'bg-purple-600'. Adicionei um efeito hover para ficar mais brilhante ('group-hover:bg-purple-400') -->
+    <div class="h-5 w-20 bg-purple-600 group-hover:bg-purple-400 transition-colors duration-300"
+      style="-webkit-mask: url('src/img/logo_vinculo.png') center/contain no-repeat; mask: url('src/img/logo_vinculo.png') center/contain no-repeat;">
+    </div>
+  </a>
+</div>
+
     </div>
   </footer>
   <script src="src/js/loadCarrossel.js"></script>

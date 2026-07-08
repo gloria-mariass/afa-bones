@@ -62,3 +62,4 @@ document.addEventListener("DOMContentLoaded", () => {
     const appBinder = new DOMBinder(window.SiteData);
     appBinder.init();
 });
+
