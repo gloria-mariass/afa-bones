@@ -1,107 +1,116 @@
+// 1. SERVIÇO DE DADOS (Busca os dados no window.SiteData)
 class GoogleReviewsService {
-    constructor(data) { this.data = data; }
+    constructor(data) { 
+        this.data = data || {}; 
+    }
+    
     async fetchReviews() {
         return Promise.resolve(this.data.reviews || []);
     }
+    
     async fetchResumo() {
         return Promise.resolve(this.data.resumoGoogle || null);
     }
 }
 
-class ReviewRenderer {
-    constructor(containerId, reviewService) {
+// 2. FÁBRICA DE TEMPLATES (Cria os elementos com a animação global do seu site)
+class ReviewUIFactory {
+    static criarCardResumo(resumo, delayMs) {
+        const card = document.createElement('div');
+        
+        // Classes base do visual
+        card.className = "bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center justify-center gap-2 text-center hover:-translate-y-2 transition-transform duration-300";
+        
+        // Atributos da animação padrão (Alpine.js)
+        card.setAttribute(':class', "visible ? 'animate-drop' : 'opacity-0'");
+        card.style.animationDelay = `${delayMs}ms`;
+        
+        const estrelas = '★'.repeat(resumo.nota || 5) + '☆'.repeat(5 - (resumo.nota || 5));
+        
+        card.innerHTML = `
+            <h3 class="text-gray-900 font-extrabold text-2xl tracking-wide mb-1 uppercase">${resumo.status}</h3>
+            <div class="text-yellow-400 text-2xl mb-1 tracking-widest">${estrelas}</div>
+            <p class="text-gray-500 text-sm mb-3">Com base em <strong class="text-gray-900">${resumo.totalAvaliacoes} avaliações</strong></p>
+        `;
+        return card;
+    }
+
+    static criarCardReview(review, delayMs) {
+        const card = document.createElement('div');
+        const nota = review.nota || 5; 
+        const estrelas = '★'.repeat(nota) + '☆'.repeat(5 - nota);
+        
+        // Classes base do visual
+        card.className = "bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col hover:-translate-y-2 transition-transform duration-300";
+        
+        // Atributos da animação padrão (Alpine.js)
+        card.setAttribute(':class', "visible ? 'animate-drop' : 'opacity-0'");
+        card.style.animationDelay = `${delayMs}ms`;
+        
+        card.innerHTML = `
+            <div class="mb-4">
+                <span class="text-yellow-400 text-xl tracking-widest">${estrelas}</span>
+            </div>
+            <p class="text-gray-700 italic mb-6 flex-1 texto-review"></p>
+            <div class="flex items-center gap-3">
+                <img src="${review.foto}" alt="" class="w-10 h-10 rounded-full object-cover bg-gray-200" onerror="this.style.display='none'">
+                <div>
+                    <p class="font-bold text-sm text-gray-900 autor-nome"></p>
+                    <p class="text-xs text-gray-500">Google Reviews</p>
+                </div>
+            </div>
+        `;
+
+        card.querySelector('.autor-nome').textContent = review.autor;
+        card.querySelector('.texto-review').textContent = `"${review.texto}"`;
+
+        return card;
+    }
+}
+
+// 3. CONTROLADOR (Apenas coordena a criação e injeta na tela)
+class ReviewController {
+    constructor(containerId, service, uiFactory) {
         this.container = document.getElementById(containerId);
-        this.service = reviewService;
+        this.service = service;
+        this.uiFactory = uiFactory;
     }
 
     async render() {
         if (!this.container) return;
         
-        const reviews = await this.service.fetchReviews();
-        const resumo = await this.service.fetchResumo();
+        const [reviews, resumo] = await Promise.all([
+            this.service.fetchReviews(),
+            this.service.fetchResumo()
+        ]);
+        
         const fragment = document.createDocumentFragment();
+        
+        // O delay inicial será 150ms a mais que o título da seção
+        let delayAtual = 300; 
 
-        // 1. Cria o Observador que vai disparar a animação
-        const observer = new IntersectionObserver((entries, obs) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.remove('opacity-0', 'translate-y-12');
-                    entry.target.classList.add('opacity-100', 'translate-y-0');
-                    
-                    setTimeout(() => {
-                        entry.target.style.transitionDelay = '0ms';
-                    }, 700); 
-
-                    obs.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
-
-        let cardIndex = 0;
-
-        // 2. Cria o card de Resumo (se existir) e adiciona primeiro
         if (resumo) {
-            const cardResumo = document.createElement('div');
-            cardResumo.className = "opacity-0 translate-y-12 duration-700 ease-out bg-zinc-900 p-6 rounded-xl border border-white/5 shadow-lg flex flex-col items-center justify-center gap-2 text-center hover:-translate-y-2 transition-all";
-            cardResumo.style.transitionDelay = `${cardIndex * 150}ms`;
-            
-            const estrelasResumo = '★'.repeat(resumo.nota || 5) + '☆'.repeat(5 - (resumo.nota || 5));
-            
-            cardResumo.innerHTML = `
-                <h3 class="text-white font-extrabold text-2xl tracking-wide mb-1">${resumo.status}</h3>
-                <div class="text-yellow-400 text-2xl mb-1 tracking-widest">${estrelasResumo}</div>
-                <p class="text-gray-400 text-sm mb-3">Com base em <strong class="text-white">${resumo.totalAvaliacoes} avaliações</strong></p>
-            `;
-            
+            const cardResumo = this.uiFactory.criarCardResumo(resumo, delayAtual);
             fragment.appendChild(cardResumo);
-            observer.observe(cardResumo);
-            cardIndex++;
+            delayAtual += 150; // Adiciona +150ms pro próximo card
         }
 
-        // 3. Cria os cards de avaliações na sequência
         reviews.forEach((review) => {
-            const nota = review.nota || 5; 
-            const estrelas = '★'.repeat(nota) + '☆'.repeat(5 - nota);
-            const estrelasHtml = `<span class="text-yellow-400 text-lg">${estrelas}</span>`;
-
-            const card = document.createElement('div');
-            card.className = "opacity-0 translate-y-12 duration-700 ease-out bg-zinc-900 p-6 rounded-xl border border-white/5 shadow-lg flex flex-col gap-4 hover:-translate-y-2 transition-all";
-            
-            // Usa o cardIndex para continuar o atraso a partir de onde o card do resumo parou
-            card.style.transitionDelay = `${cardIndex * 150}ms`;
-            
-            card.innerHTML = `
-                <div class="flex items-center gap-4">
-                    <img src="${review.foto}" alt="" class="w-12 h-12 rounded-full object-cover">
-                    <div class="flex-1">
-                        <div class="flex items-center justify-between w-full">
-                            <h4 class="text-white font-bold autor-nome"></h4>
-                            <div class="text-gray-500 opacity-40">
-                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 15.36 5 12c0-3.36 3.36-7.27 7.19-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.19 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.16 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.09-1.81-.09-1.81z"/>
-                                </svg>
-                            </div>
-                        </div>
-                        ${estrelasHtml}
-                    </div>
-                </div>
-                <p class="text-gray-400 text-sm leading-relaxed texto-review"></p>
-            `;
-
-            card.querySelector('.autor-nome').textContent = review.autor;
-            card.querySelector('.texto-review').textContent = `"${review.texto}"`;
-
-            fragment.appendChild(card);
-            observer.observe(card);
-            cardIndex++;
+            const cardReview = this.uiFactory.criarCardReview(review, delayAtual);
+            fragment.appendChild(cardReview);
+            delayAtual += 150;
         });
 
         this.container.appendChild(fragment);
     }
 }
 
+// INICIALIZAÇÃO
 document.addEventListener("DOMContentLoaded", () => {
-    const reviewService = new GoogleReviewsService(window.SiteData);
-    const reviewRenderer = new ReviewRenderer("reviews-container", reviewService);
-    reviewRenderer.render();
+    const dataService = new GoogleReviewsService(window.SiteData);
+    
+    // Controlador não precisa mais saber da animação, só dos dados e da UI
+    const reviewApp = new ReviewController("reviews-container", dataService, ReviewUIFactory);
+    
+    reviewApp.render();
 });

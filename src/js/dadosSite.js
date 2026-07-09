@@ -31,34 +31,34 @@ window.SiteData = Object.freeze({
 
     reviews: [
         {
-            autor: "Lucas Matheus",
+            autor: "Thiago M.",
+            foto: "https://randomuser.me/api/portraits/men/10.jpg",
             nota: 5,
-            texto: "Fizemos os bonés para o fardamento e para revenda na nossa loja. O bordado em alto relevo ficou insano! Tecido premium e entregaram até antes do prazo estipulado.",
-            foto: "https://ui-avatars.com/api/?name=Lucas+Matheus&background=random"
+            texto: "Muito top! Os bonés ficaram perfeitos pra nossa marca. Atendimento show de bola pelo zap."
         },
         {
-            autor: "Mariana Costa",
+            autor: "Camila R.",
+            foto: "https://randomuser.me/api/portraits/women/51.jpg",
             nota: 5,
-            texto: "Meus clientes estão elogiando muito! O acabamento é de marca grande. O atendimento pelo WhatsApp também foi nota 10.",
-            foto: "https://ui-avatars.com/api/?name=Mariana+Costa&background=random"
+            texto: "Qualidade braba demais! Chegou antes do prazo e a galera do evento curtiu muito. Recomendo super."
         },
         {
-            autor: "Carlos Mendes",
+            autor: "Bruno F.",
+            foto: "https://randomuser.me/api/portraits/men/37.jpg",
             nota: 5,
-            texto: "Procurávamos um fornecedor que entregasse uma modelagem que vestisse bem e finalmente achamos. Já virou nosso parceiro oficial para os eventos da empresa.",
-            foto: "https://ui-avatars.com/api/?name=Carlos+Mendes&background=random"
+            texto: "Material muito bom, bordado ficou bem nítido. Peguei 100 peças e veio tudo certinho, sem defeito."
         },
         {
-            autor: "Rafael Souza",
+            autor: "Juliana A.",
+            foto: "https://randomuser.me/api/portraits/women/67.jpg",
             nota: 5,
-            texto: "Os bonés superaram nossas expectativas! O bordado 3D é de uma qualidade absurda e chegou tudo muito bem embalado. Com certeza faremos novos pedidos para a nossa marca.",
-            foto: "https://ui-avatars.com/api/?name=Rafael+Souza&background=random"
+            texto: "Fiz os bonés da minha empresa com eles e não me arrependo. O pessoal foi super paciente pra fechar o layout."
         },
         {
-            autor: "Fernanda Lima",
+            autor: "Rafael V.",
+            foto: "https://randomuser.me/api/portraits/men/22.jpg",
             nota: 5,
-            texto: "Atendimento excelente desde o primeiro contato. Eles montaram o layout certinho com a nossa logo e o resultado final ficou incrível. Material de primeira linha!",
-            foto: "https://ui-avatars.com/api/?name=Fernanda+Lima&background=random"
+            texto: "Padrão altíssimo! O custo-benefício compensa demais, material não amassa e veste bem."
         }
     ],
 
