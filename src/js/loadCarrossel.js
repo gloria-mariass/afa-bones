@@ -57,31 +57,68 @@
     const CarouselManager = {
         init(containerId, intervalSpeed, isInsta = false) {
             const container = document.querySelector(containerId);
-            if (!container) return;
+            if (!container) {
+                console.warn(`CarouselManager: Container ${containerId} não encontrado.`);
+                return;
+            }
 
             const btnPrev = document.querySelector(isInsta ? CONFIG.SELECTORS.INSTA_BTN_PREV : CONFIG.SELECTORS.BTN_PREV);
             const btnNext = document.querySelector(isInsta ? CONFIG.SELECTORS.INSTA_BTN_NEXT : CONFIG.SELECTORS.BTN_NEXT);
 
             let autoPlayTimer = null;
-            
+
             const scroll = (direction) => {
-                const cardWidth = container.firstElementChild ? (container.firstElementChild.offsetWidth + 16) : 300;
+                // Cálculo mais seguro do cardWidth
+                const firstCard = container.firstElementChild;
+                if (!firstCard) return;
+                const cardWidth = firstCard.offsetWidth + parseInt(window.getComputedStyle(container).gap || 16);
+                
                 if (direction === 'next') {
-                    if (container.scrollLeft + container.clientWidth >= container.scrollWidth - 10) container.scrollTo({ left: 0, behavior: 'smooth' });
-                    else container.scrollBy({ left: cardWidth, behavior: 'smooth' });
+                    if (container.scrollLeft + container.clientWidth >= container.scrollWidth - 10) {
+                        container.scrollTo({ left: 0, behavior: 'smooth' });
+                    } else {
+                        container.scrollBy({ left: cardWidth, behavior: 'smooth' });
+                    }
                 } else {
-                    if (container.scrollLeft <= 10) container.scrollTo({ left: container.scrollWidth, behavior: 'smooth' });
-                    else container.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+                    if (container.scrollLeft <= 10) {
+                        container.scrollTo({ left: container.scrollWidth, behavior: 'smooth' });
+                    } else {
+                        container.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+                    }
                 }
             };
 
-            if (btnNext) btnNext.addEventListener('click', () => { clearInterval(autoPlayTimer); scroll('next'); autoPlayTimer = setInterval(() => scroll('next'), intervalSpeed); });
-            if (btnPrev) btnPrev.addEventListener('click', () => { clearInterval(autoPlayTimer); scroll('prev'); autoPlayTimer = setInterval(() => scroll('next'), intervalSpeed); });
+            const startAutoPlay = () => {
+                if (!autoPlayTimer) {
+                    autoPlayTimer = setInterval(() => scroll('next'), intervalSpeed);
+                }
+            };
 
+            const resetAutoPlay = () => {
+                clearInterval(autoPlayTimer);
+                autoPlayTimer = null;
+                startAutoPlay(); // Reinicia o timer após a pausa
+            };
+
+            // Ação dos Botões
+            if (btnNext) {
+                btnNext.addEventListener('click', () => {
+                    scroll('next');
+                    resetAutoPlay();
+                });
+            }
+            if (btnPrev) {
+                btnPrev.addEventListener('click', () => {
+                    scroll('prev');
+                    resetAutoPlay();
+                });
+            }
+
+            // Pausa no mouse
             container.addEventListener('mouseenter', () => clearInterval(autoPlayTimer));
-            container.addEventListener('mouseleave', () => autoPlayTimer = setInterval(() => scroll('next'), intervalSpeed));
+            container.addEventListener('mouseleave', () => startAutoPlay());
 
-            autoPlayTimer = setInterval(() => scroll('next'), intervalSpeed);
+            startAutoPlay();
         }
     };
 
