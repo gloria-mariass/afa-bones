@@ -15,7 +15,7 @@
         INSTA_INTERVAL: 2500
     };
 
-    // 2. Serviço de Busca de Dados (MOVIDO PARA O TOPO)
+    // 2. Serviço de Busca de Dados
     const DataService = {
         async fetchJSON(url) {
             const response = await fetch(url);
@@ -48,9 +48,10 @@
 
     const createInstaCard = (post) => {
         return `
-        <a href="${post.link}" target="_blank" rel="noopener noreferrer" class="w-[50vw] sm:w-[200px] md:w-[260px] mx-2 aspect-square relative group transition-all duration-500 hover:-translate-y-3 shadow-sm hover:shadow-xl rounded-xl overflow-hidden bg-gray-100 block shrink-0">
-            <img src="${post.imagem}" alt="Instagram Post" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" onerror="this.src='https://placehold.co/300x300/e2e8f0/64748b?text=Instagram'" />
-        </a>`;
+    <a href="${post.link}" target="_blank" rel="noopener noreferrer" 
+       class="w-[70vw] sm:w-[240px] md:w-[280px] mx-2 aspect-[4/5] relative group transition-all duration-500 hover:-translate-y-3 shadow-sm hover:shadow-xl rounded-xl overflow-hidden bg-gray-100 block shrink-0">
+        <img src="${post.imagem}" alt="Instagram Post" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" onerror="this.src='https://placehold.co/300x300/e2e8f0/64748b?text=Instagram'" />
+    </a>`;
     };
 
     // 4. Lógica do Carrossel
@@ -68,9 +69,9 @@
             let autoPlayTimer = null;
 
             const scroll = (direction) => {
-                // Cálculo mais seguro do cardWidth
                 const firstCard = container.firstElementChild;
                 if (!firstCard) return;
+                
                 const cardWidth = firstCard.offsetWidth + parseInt(window.getComputedStyle(container).gap || 16);
                 
                 if (direction === 'next') {
@@ -94,13 +95,19 @@
                 }
             };
 
-            const resetAutoPlay = () => {
-                clearInterval(autoPlayTimer);
-                autoPlayTimer = null;
-                startAutoPlay(); // Reinicia o timer após a pausa
+            const stopAutoPlay = () => {
+                if (autoPlayTimer) {
+                    clearInterval(autoPlayTimer);
+                    autoPlayTimer = null; // <- O Segredo estava aqui! Precisamos zerar a variável.
+                }
             };
 
-            // Ação dos Botões
+            const resetAutoPlay = () => {
+                stopAutoPlay();
+                startAutoPlay();
+            };
+
+            // Ação dos Botões (Clica, move e reinicia o timer)
             if (btnNext) {
                 btnNext.addEventListener('click', () => {
                     scroll('next');
@@ -114,10 +121,13 @@
                 });
             }
 
-            // Pausa no mouse
-            container.addEventListener('mouseenter', () => clearInterval(autoPlayTimer));
-            container.addEventListener('mouseleave', () => startAutoPlay());
+            // Pausar ao passar o mouse ou tocar na tela (Celular)
+            container.addEventListener('mouseenter', stopAutoPlay);
+            container.addEventListener('mouseleave', startAutoPlay);
+            container.addEventListener('touchstart', stopAutoPlay, { passive: true });
+            container.addEventListener('touchend', startAutoPlay, { passive: true });
 
+            // Inicia o carrossel na primeira vez
             startAutoPlay();
         }
     };

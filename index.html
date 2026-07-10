@@ -292,7 +292,7 @@
         :class="visible ? 'animate-drop' : 'opacity-0'" style="animation-delay: 400ms;">
 
         <button id="btn-prev" aria-label="Anterior"
-          class="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white shadow-xl border border-gray-100 flex items-center justify-center text-gray-800 hover:text-red-600 hover:scale-110 hover:bg-red-50 transition-all duration-300 focus:outline-none -ml-2 sm:-ml-5">
+          class="cursor-pointer absolute left-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white shadow-xl border border-gray-100 flex items-center justify-center text-gray-800 hover:text-red-600 hover:scale-110 hover:bg-red-50 transition-all duration-300 focus:outline-none -ml-2 sm:-ml-5">
           <svg class="w-6 h-6 stroke-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
           </svg>
@@ -303,7 +303,7 @@
         </div>
 
         <button id="btn-next" aria-label="Próximo"
-          class="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white shadow-xl border border-gray-100 flex items-center justify-center text-gray-800 hover:text-red-600 hover:scale-110 hover:bg-red-50 transition-all duration-300 focus:outline-none -mr-2 sm:-mr-5">
+          class="cursor-pointer absolute right-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white shadow-xl border border-gray-100 flex items-center justify-center text-gray-800 hover:text-red-600 hover:scale-110 hover:bg-red-50 transition-all duration-300 focus:outline-none -mr-2 sm:-mr-5">
           <svg class="w-6 h-6 stroke-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
           </svg>
@@ -519,50 +519,43 @@
     </section>
     
     <section class="py-20 bg-white overflow-hidden relative" id="instagram" x-data="animarAoRolar()">
-      <div class="container mx-auto px-4 relative">
+  <div class="container mx-auto px-4 relative">
     
-        <div class="text-center mb-12 transition-all duration-300" :class="visible ? 'animate-drop' : 'opacity-0'"
-          style="animation-delay: 150ms;">
-          <h2 class="uppercase text-3xl md:text-4xl font-bold tracking-tight text-industrial-black mb-4">
-            Destaque sua marca com a gente!
-          </h2>
-          <p class="text-gray-600 text-lg max-w-2xl mx-auto mb-6">
-            Veja nossos últimos pedidos e entenda por que empresas de todo o Brasil confiam na nossa qualidade para
-            padronizar suas equipes.
-          </p>
-          <a data-href="instagramLink" target="_blank"
-            class="text-red-600 hover:text-red-700 font-semibold text-lg inline-flex items-center gap-2 transition-colors">
-            <span data-text="instagramArroba">@afa.bones</span>
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-            </svg>
-          </a>
-        </div>
-    
-        <div class="relative max-w-6xl mx-auto px-4 sm:px-12 transition-all duration-300"
-          :class="visible ? 'animate-drop' : 'opacity-0'" style="animation-delay: 300ms;">
-    
-          <button id="insta-btn-prev"
-            class="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white shadow-lg flex items-center justify-center hover:text-red-600 transition-all hover:scale-110">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
-            </svg>
-          </button>
-    
-          <div id="insta-carousel-content"
-            class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-6 scroll-smooth scrollbar-hide">
-          </div>
-    
-          <button id="insta-btn-next"
-            class="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white shadow-lg flex items-center justify-center hover:text-red-600 transition-all hover:scale-110">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-            </svg>
-          </button>
-        </div>
+    <!-- Título e Texto -->
+    <div class="text-center mb-12 transition-all duration-300" :class="visible ? 'animate-drop' : 'opacity-0'" style="animation-delay: 150ms;">
+      <h2 class="uppercase text-3xl md:text-4xl font-bold tracking-tight text-industrial-black mb-4">
+        Destaque sua marca com a gente!
+      </h2>
+      <p class="text-gray-600 text-lg max-w-2xl mx-auto mb-6">
+        Veja nossos últimos pedidos e entenda por que empresas de todo o Brasil confiam na nossa qualidade para padronizar suas equipes.
+      </p>
+      <a data-href="instagramLink" target="_blank" class="text-red-600 hover:text-red-700 font-semibold text-lg inline-flex items-center gap-2 transition-colors">
+        <span data-text="instagramArroba">@afa.bones</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+      </a>
+    </div>
+
+    <!-- Container do Carrossel com Botões -->
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-12 transition-all duration-300" :class="visible ? 'animate-drop' : 'opacity-0'" style="animation-delay: 300ms;">
+
+      <!-- Botão Anterior -->
+      <button id="insta-btn-prev" class="cursor-pointer absolute left-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white shadow-lg flex items-center justify-center hover:text-red-600 transition-all hover:scale-110">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+      </button>
+
+      <!-- Área de posts -->
+      <div id="insta-carousel-content" style="scrollbar-width: none; -ms-overflow-style: none;"
+        class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-10 pt-6 scroll-smooth [&::-webkit-scrollbar]:hidden">
+        <!-- JS injeta aqui -->
       </div>
-    </section>
+
+      <!-- Botão Próximo -->
+      <button id="insta-btn-next" class="cursor-pointer absolute right-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white shadow-lg flex items-center justify-center hover:text-red-600 transition-all hover:scale-110">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+      </button>
+    </div>
+  </div>
+</section>
 
   <!-- Botão de contato -->
   <a data-href="whatsappLink" target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp"
