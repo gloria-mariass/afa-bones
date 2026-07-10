@@ -9,9 +9,9 @@ window.SiteData = Object.freeze({
     
     // Empresa
     nomeEmpresa: "AFA Bonés",
-    cnpj: "62.779.125/0001-19",
-    enderecoEmpresa: "Rua Aristides Alves de Moura, Serra Negra do Norte, RN, Brasil",
-    linkRotaMaps: "https://maps.app.goo.gl/ijcBYPv95zXH9V6F8",
+    cnpj: "0000000",
+    enderecoEmpresa: "Rua",
+    linkRotaMaps: "https://maps.app.goo.gl/i",
 
     // FAQ e Avaliações
     faq: [
