@@ -1,32 +1,27 @@
 [
+    
     {
         "titulo": "Trucker Tela",
         "quantidade_minima": 30,
-        "imagem": "src/img/bone.jpg",
-        "beneficios": ["Ventilado"]
-    },
-    {
-        "titulo": "Ecobag Personalizada",
-        "quantidade_minima": 50,
-        "imagem": "src/img/sacola.jpg",
-        "beneficios": ["Resistente"]
-    },
-    {
-        "titulo": "Aba Reta",
-        "quantidade_minima": 30,
-        "imagem": "src/img/bone.jpg",
-        "beneficios": ["Ajustável"]
-    },
-    {
-        "titulo": "Copo Personalizado",
-        "quantidade_minima": 50,
-        "imagem": "src/img/copo.jpg",
-        "beneficios": ["Térmico"]
-    },
-    {
-        "titulo": "Esportivo",
-        "quantidade_minima": 30,
-        "imagem": "src/img/bone.jpg",
+        "imagem": "/img/bones/guarana.png",
         "beneficios": ["Respirável"]
+    },
+    {
+        "titulo": "Americano",
+        "quantidade_minima": 30,
+        "imagem": "/img/bones/itau.png",
+        "beneficios": ["Todo em Tecido"]
+    },
+    {
+        "titulo": "Trucker de Juta com Tela",
+        "quantidade_minima": 30,
+        "imagem": "/img/bones/sicred.png",
+        "beneficios": ["Tecido Rústico \"Fibra de Ouro\""]
+    },
+    {
+        "titulo": "Trucker de Alfaiataria com Tela",
+        "quantidade_minima": 30,
+        "imagem": "/img/bones/azul.png",
+        "beneficios": ["Tecido Premium"]
     }
 ]

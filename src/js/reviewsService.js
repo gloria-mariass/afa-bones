@@ -41,7 +41,7 @@ class ReviewUIFactory {
         const estrelas = '★'.repeat(nota) + '☆'.repeat(5 - nota);
         
         // Classes base do visual
-        card.className = "bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col hover:-translate-y-2 transition-transform duration-300";
+        card.className = "bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col hover:-translate-y-2 transition-transform duration-300 flex-shrink-0 w-[85%] sm:w-[320px] md:w-auto snap-center";
         
         // Atributos da animação padrão (Alpine.js)
         card.setAttribute(':class', "visible ? 'animate-drop' : 'opacity-0'");
