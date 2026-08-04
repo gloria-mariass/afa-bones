@@ -7,6 +7,12 @@
   <title data-text="nomeEmpresa">Sua Empresa</title>
   <link rel="icon" href="/favicon2.png" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=League+Spartan:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
   <!-- Subindo via vite -->
   <link rel="stylesheet" href="./src/css/input.css" />
   <!-- Subindo à mão -->
@@ -18,6 +24,26 @@
   <script type="module" src="/src/js/reviewsService.js"></script>
   <script type="module" src="/src/js/loadCarrossel.js"></script>
   <script type="module" src="/src/js/animation.js"></script>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ?
+        n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+      };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+      n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s)
+    }(window, document, 'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1283020813762735');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1283020813762735&ev=PageView&noscript=1" /></noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 
 <body class="min-h-screen relative">
@@ -232,11 +258,12 @@
   </header>
 
   <!-- HERO SECTION -->
-  <!-- Apenas mantive como estava, pois o header "fixed" resolverá a sobreposição -->
-  <section class="relative w-full h-screen flex items-center overflow-hidden">
+  <!-- Adicionei um bg-black na section para preencher as laterais em telas gigantes -->
+  <section class="relative bg-black w-full min-h-[700px] h-[110vh] max-h-[900px] flex items-center overflow-hidden">
 
+    <!-- Adicionei 'mx-auto' e 'max-w-[1920px]' na imagem -->
     <img src="src/img/banner.png" alt=""
-      class="absolute inset-0 w-full h-full object-cover object-top z-0 brightness-30">
+      class="absolute inset-0 mx-auto w-full max-w-[1920px] h-full object-cover object-top 3xl:object-center z-0 brightness-30">
 
     <div class="relative container mx-auto px-4 flex items-center justify-start h-full min-h-72 md:min-h-screen z-10">
       <div class="max-w-3xl mt-16 md:mt-0 md:pt-20 lg:pt-0">
@@ -250,13 +277,20 @@
         </div>
 
         <!-- Título principal -->
-        <h1 class="uppercase text-pure-white text-3xl md:text-5xl lg:text-6xl font-bold leading-none mb-4">
-          Bonés personalizados com <span class="text-success-green">Fabricação própria</span> e envio para todo o Brasil
+        <h1 class="font-anton text-pure-white text-5xl md:text-6xl lg:text-7xl leading-[1.1] mb-4">
+          Bonés Personalizados com
+          <span class="text-success-green uppercase">
+            FABRICAÇÃO PRÓPRIA
+          </span>
+          e envio para todo o
+          <span>
+            Brasil
+          </span>
         </h1>
 
         <!-- Subtítulo -->
         <p class="text-light-gray text-xl md:text-2xl mb-8">
-          Personalização de alta qualidade. Seja empresas, eventos, revendores e marcas.
+          Personalização de alta qualidade. Seja empresas, eventos, revendedores e marcas.
         </p>
 
         <!-- Grupo de Botões -->
@@ -283,10 +317,11 @@
 
       <div class="text-center mb-16 transition-all duration-300" :class="visible ? 'animate-drop' : 'opacity-0'"
         style="animation-delay: 150ms;">
-        <h2 class="uppercase text-3xl md:text-4xl font-bold tracking-tight text-industrial-black mb-4">
+        <h2 class="font-anton uppercase text-3xl md:text-4xl tracking-tight text-industrial-black mb-4">
           Nossos Produtos
         </h2>
-        <p class="text-gray-600 text-lg">Escolha o modelo ideal para estampar a sua marca</p>
+        <p class="text-gray-600 text-lg">Faça como as grandes empresas do Brasil! Escolha o modelo ideal para
+          personalizar com SUA MARCA.</p>
       </div>
 
       <div class="relative max-w-6xl mx-auto px-4 sm:px-12 transition-all duration-300"
@@ -347,7 +382,7 @@
             <!-- Título e Texto (Movidos para cá) -->
             <div class="mb-12 transition-all duration-300" :class="visible ? 'animate-drop' : 'opacity-0'"
               style="animation-delay: 200ms;">
-              <h2 class="uppercase text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              <h2 class="font-anton uppercase text-3xl tracking-tight text-white sm:text-4xl">
                 Perguntas Frequentes
               </h2>
             </div>
@@ -510,7 +545,7 @@
 
           <div class="lg:col-span-5 text-white flex flex-col justify-center text-center lg:text-left">
 
-            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-4">
+            <h2 class="font-anton text-3xl sm:text-4xl tracking-tight leading-tight mb-4">
               Conheça as marcas que já <span
                 class="underline decoration-white/40 decoration-2 underline-offset-4">confiaram na gente</span> para
               estampar sua identidade.
@@ -545,106 +580,137 @@
     </div>
   </section>
 
-  <!-- NOVA SEÇÃO: Avaliações do Google -->
-  <section class="pt-20 pb-10 bg-gray-50 overflow-hidden" id="avaliacoes" x-data="animarAoRolar()">
-    <div class="text-center mb-16 transition-all duration-300" :class="visible ? 'animate-drop' : 'opacity-0'"
-      style="animation-delay: 150ms;">
-      <div class="flex items-center justify-center gap-2 mb-4">
-        <h2 class="uppercase text-3xl md:text-4xl font-bold tracking-tight text-industrial-black">Avaliações</h2>
+  <!-- NOVA SEÇÃO: Vitrine de Stories (Carrossel Físico 3D) -->
+  <section class="pt-20 pb-10 bg-gray-50 relative overflow-hidden" id="avaliacoes" x-data="animarAoRolar()">
 
-        <!-- Ícone usando máscara para herdar o fundo vermelho -->
-        <div class="w-8 h-8 md:w-9 md:h-9 bg-success-green shrink-0 drop-shadow-sm"
-          style="-webkit-mask: url('/svg/aprovado.svg') center/contain no-repeat; mask: url('/svg/aprovado.svg') center/contain no-repeat;">
+    <!-- Fundo de Logos -->
+    <div
+      class="absolute inset-0 pointer-events-none z-0 opacity-5 brightness-0 bg-[url('/src/img/logo-afa.png')] bg-no-repeat bg-center md:bg-[-400px_center] bg-[size:800px] sm:bg-[size:1300px]">
+    </div>
+
+    <div class="container mx-auto px-4 relative z-10">
+      <div class="text-center mb-10 transition-all duration-300" :class="visible ? 'animate-drop' : 'opacity-0'">
+
+        <div class="flex items-center justify-center gap-2 mb-4">
+          <h2 class="font-anton uppercase text-3xl md:text-4xl tracking-tight text-industrial-black">EXPERIÊNCIAS REAIS
+          </h2>
+          <div class="w-8 h-8 md:w-9 md:h-9 bg-success-green shrink-0 drop-shadow-sm"
+            style="-webkit-mask: url('/svg/aprovado.svg') center/contain no-repeat; mask: url('/svg/aprovado.svg') center/contain no-repeat;">
+          </div>
         </div>
-      </div>
-      <p class="text-gray-500 text-lg mb-14">A qualidade que você vê, aprovada por quem já usa.</p>
+        <p class="text-gray-500 text-lg mb-4">Confira o que nossos clientes dizem ao receber os bonés personalizados.
+        </p>
 
-      <div id="reviews-container"
-        class="flex md:grid md:grid-cols-3 gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth pb-8 md:pb-0 [&::-webkit-scrollbar]:hidden items-stretch px-4 md:px-0 max-w-6xl mx-auto">
-        <!-- Os cards de avaliação serão injetados aqui -->
-      </div>
+        <!-- CONTAINER DO CARROSSEL DE CELULARES -->
+        <div class="relative w-full max-w-[100vw] overflow-hidden mb-6">
 
-      <div class="flex justify-center mt-12 transition-all duration-300"
-        :class="visible ? 'animate-drop' : 'opacity-0'" 
-        style="animation-delay: 1150ms;">
-        <a data-href="whatsappLink" target="_blank"
-          class="inline-block bg-success-green hover:bg-success-green/90 text-pure-white font-bold px-8 py-4 rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl btn-shine text-lg text-center shadow-md">
-          ORÇAMENTO GRATUITO
-        </a>
+          <!-- PISTA DE DESLIZE (Onde os celulares vão rolar) -->
+          <div id="story-track"
+            class="flex items-center gap-4 md:gap-8 overflow-x-hidden scroll-smooth py-6 [&::-webkit-scrollbar]:hidden w-full relative">
+            <!-- Os "celulares" serão injetados aqui pelo JS -->
+          </div>
+
+        </div>
+
+        <!-- MENU DE BOLINHAS (Infinito) -->
+        <div class="relative w-full max-w-[300px] md:max-w-[420px] mx-auto overflow-hidden"
+          style="-webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);">
+
+          <div id="stories-bubbles"
+            class="flex items-center gap-3 md:gap-4 overflow-x-hidden pb-4 [&::-webkit-scrollbar]:hidden relative py-2">
+            <!-- Bolhas injetadas via JS -->
+          </div>
+        </div>
+
+        <div
+          class="flex flex-col sm:flex-row gap-4 text-center justify-center items-center mt-8 mb-12 transition-all duration-300"
+          :class="visible ? 'animate-drop' : 'opacity-0'">
+          <a data-href="whatsappLink" target="_blank"
+            class="inline-block bg-success-green hover:bg-success-green/90 text-pure-white font-bold px-8 py-4 rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl btn-shine text-lg text-center shadow-md">
+            ORÇAMENTO GRATUITO
+          </a>
+        </div>
+
       </div>
     </div>
   </section>
 
-
   <!-- INSTAGRAM -->
-  <section class="py-20 bg-zinc-900 overflow-hidden relative" id="instagram" x-data="animarAoRolar()">
-    <div class="container mx-auto px-4 relative">
+  <section id="instagram" class="bg-zinc-900 py-24 relative overflow-hidden md:snap-center">
 
-      <div class="text-center mb-12 transition-all duration-300" :class="visible ? 'animate-drop' : 'opacity-0'"
-        style="animation-delay: 150ms;">
-        <h2 class="uppercase text-3xl md:text-4xl font-bold tracking-tight text-pure-white mb-4">
-          Siga a gente no instagram!
-        </h2>
-        <p class="text-light-gray text-lg max-w-2xl mx-auto mb-6">
-          Veja nossos últimos pedidos e entenda por que empresas de todo o Brasil confiam na nossa qualidade para
-          padronizar suas equipes.
-        </p>
-        <a data-href="instagramLink" target="_blank"
-          class="text-red-600 hover:text-red-700 font-semibold text-lg inline-flex items-center gap-2 transition-colors">
-          <span data-text="instagramArroba">@afa.bones</span>
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-          </svg>
-        </a>
+    <div class="w-full max-w-4xl mx-auto px-6 mb-16 flex flex-col items-center text-center">
+
+      <!-- Badge de topo -->
+      <div
+        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/10 border border-red-600/20 text-red-500 text-sm font-semibold tracking-wide mb-6">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+        </span>
+        Veja Nossos Projetos
       </div>
 
-      <div class="relative max-w-6xl mx-auto px-4 sm:px-12 transition-all duration-300"
-        :class="visible ? 'animate-drop' : 'opacity-0'" style="animation-delay: 300ms;">
+      <!-- Título Novo -->
+      <h2 class="font-anton text-4xl tracking-tight leading-tight text-white mb-6">
+        INSPIRAÇÃO DIÁRIA PARA A SUA <span class="text-red-500">MARCA!</span>
+      </h2>
 
-        <button id="insta-btn-prev"
-          class="cursor-pointer absolute left-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white shadow-lg flex items-center justify-center hover:text-red-600 transition-all hover:scale-110">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
-          </svg>
-        </button>
+      <!-- Texto Novo -->
+      <p class="text-zinc-400 text-base md:text-lg leading-relaxed">
+        Acompanhe nossa rotina de produção, veja em vídeo os detalhes dos bonés que entregamos pelo Brasil e fique por
+        dentro das tendências do mercado para se inspirar na hora de criar o modelo perfeito para o seu negócio.
+      </p>
+    </div>
 
-        <div id="insta-carousel-content" style="scrollbar-width: none; -ms-overflow-style: none;"
-          class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-10 pt-6 scroll-smooth [&::-webkit-scrollbar]:hidden">
+    <!-- Container do Carrossel Automático -->
+    <div class="marquee-wrapper overflow-hidden w-full relative max-w-[1450px] mx-auto cursor-pointer">
+
+      <div
+        class="absolute left-0 top-0 h-full w-20 md:w-40 z-10 pointer-events-none bg-gradient-to-r from-zinc-900 to-transparent">
+      </div>
+
+      <div class="marquee-inner flex w-max animate-marquee hover:[animation-play-state:paused]">
+
+        <div id="insta-carousel-content" class="flex gap-4 px-2">
+          <!-- SEU JS VAI INJETAR AS IMAGENS AQUI -->
         </div>
 
-        <button id="insta-btn-next"
-          class="cursor-pointer absolute right-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white shadow-lg flex items-center justify-center hover:text-red-600 transition-all hover:scale-110">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-          </svg>
-        </button>
-      </div>
-
-      <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mt-8 transition-all duration-300"
-        :class="visible ? 'animate-drop' : 'opacity-0'" style="animation-delay: 450ms;">
-
-        <a data-href="whatsappLink" target="_blank"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-success-green hover:bg-success-green/90 text-pure-white font-bold px-8 py-3.5 rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl btn-shine text-base shadow-md">
-          <svg class="w-5 h-5 relative z-20" fill="currentColor" viewBox="0 0 24 24">
-            <path
-              d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.347-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.876 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
-          </svg>
-          <span class="relative z-20">Pedir Orçamento</span>
-        </a>
-
-        <a data-href="instagramLink" target="_blank"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-transparent border-2 border-pure-white text-pure-white hover:bg-pure-white hover:text-zinc-900 font-bold px-8 py-3.5 rounded-2xl transition-all text-base shadow-sm hover:shadow-lg hover:-translate-y-0.5">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-          </svg>
-          Ver no Instagram
-        </a>
+        <div id="insta-carousel-content-clone" class="flex gap-4 px-2" aria-hidden="true">
+          <!-- SEU JS DEVE INJETAR A MESMA LISTA AQUI -->
+        </div>
 
       </div>
 
+      <div
+        class="absolute right-0 top-0 h-full w-20 md:w-40 z-10 pointer-events-none bg-gradient-to-l from-zinc-900 to-transparent">
+      </div>
     </div>
+
+    <!-- Div dos botões -->
+    <div class="w-full flex flex-col sm:flex-row justify-center items-center gap-4 mt-12 px-6">
+
+      <a data-href="whatsappLink" target="_blank"
+        class="w-full sm:w-auto inline-block bg-success-green hover:bg-success-green/90 text-pure-white font-bold px-8 py-4 rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl btn-shine text-lg text-center shadow-md">
+        ORÇAMENTO GRATUITO
+      </a>
+
+      <a data-href="instagramLink" target="_blank" rel="noopener noreferrer"
+        class="w-full sm:w-auto group relative inline-flex items-center justify-center gap-3 px-8 py-3.5 bg-transparent border-2 border-red-600 rounded-2xl hover:bg-red-600 hover:scale-105 transition-all duration-300 overflow-hidden">
+
+        <svg class="relative z-10 w-6 h-6 text-red-600 group-hover:text-white transition-colors duration-300"
+          fill="currentColor" viewBox="0 0 24 24">
+          <path
+            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z">
+          </path>
+        </svg>
+
+        <span
+          class="relative z-10 font-bold text-red-600 group-hover:text-white text-sm md:text-base tracking-wide transition-colors duration-300">
+          IR ATÉ O INSTAGRAM
+        </span>
+      </a>
+    </div>
+
   </section>
 
   <!-- Botão de contato -->

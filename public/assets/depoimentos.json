@@ -1,0 +1,49 @@
+{
+    "depoimentos": [
+        {
+            "tipo": "video",
+            "src": "/videos/depoimentos/depoimento1.mp4",
+            "thumb": "/img/depoimentos/thumb/thumb1.png"
+        },
+        {
+            "tipo": "video",
+            "src": "/videos/depoimentos/depoimento2.mov",
+            "thumb": "/img/depoimentos/thumb/thumb2.png"
+        },
+        {
+            "tipo": "video",
+            "src": "/videos/depoimentos/depoimento3.mp4",
+            "thumb": "/img/depoimentos/thumb/thumb3.png"
+        },
+        {
+            "tipo": "video",
+            "src": "/videos/depoimentos/depoimento4.mp4",
+            "thumb": "/img/depoimentos/thumb/thumb4.png"
+        },
+        {
+            "tipo": "video",
+            "src": "/videos/depoimentos/depoimento5.mp4",
+            "thumb": "/img/depoimentos/thumb/thumb5.png"
+        },
+        {
+            "tipo": "print",
+            "src": "/img/depoimentos/print1.jpg"
+        },
+        {
+            "tipo": "print",
+            "src": "/img/depoimentos/print2.jpg"
+        },
+        {
+            "tipo": "print",
+            "src": "/img/depoimentos/print3.PNG"
+        },
+        {
+            "tipo": "print",
+            "src": "/img/depoimentos/print4.PNG"
+        },
+        {
+            "tipo": "print",
+            "src": "/img/depoimentos/print5.PNG"
+        }
+    ]
+}

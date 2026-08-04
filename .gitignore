@@ -26,3 +26,4 @@ dist-ssr
 # Pasta de build/saída
 dist/
 src/css/output.css
+videos/

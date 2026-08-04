@@ -25,6 +25,10 @@
   --color-surface: var(--color-pure-white);
   --color-background: var(--color-light-gray);
   --color-border: var(--color-border-gray);
+
+  /* 2. Suas Fontes Personalizadas */
+  --font-anton: 'Anton', sans-serif;
+  --font-spartan: 'League Spartan', sans-serif;
 }
 
 @keyframes fadeInDown {
@@ -83,3 +87,14 @@
       100% { left: 200%; } /* Fica os outros 2 segundos em pausa invisível antes de repetir */
     }
   }
+
+  @layer utilities {
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+}

@@ -7,21 +7,16 @@
         "beneficios": ["Respirável"]
     },
     {
-        "titulo": "Americano",
+        "titulo": "Dad Hat",
         "quantidade_minima": 30,
-        "imagem": "/img/bones/itau.png",
+        "imagem": "/img/bones/shell.png",
         "beneficios": ["Todo em Tecido"]
     },
     {
-        "titulo": "Trucker de Juta com Tela",
+        "titulo": "Modelo Rústico",
         "quantidade_minima": 30,
         "imagem": "/img/bones/sicred.png",
         "beneficios": ["Tecido Rústico \"Fibra de Ouro\""]
-    },
-    {
-        "titulo": "Trucker de Alfaiataria com Tela",
-        "quantidade_minima": 30,
-        "imagem": "/img/bones/azul.png",
-        "beneficios": ["Tecido Premium"]
     }
+    
 ]
