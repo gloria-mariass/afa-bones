@@ -41,12 +41,14 @@
     fbq('init', '1283020813762735');
     fbq('track', 'PageView');
   </script>
-  <noscript><img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=1283020813762735&ev=PageView&noscript=1" /></noscript>
   <!-- End Meta Pixel Code -->
 </head>
 
 <body class="min-h-screen relative">
+  <!-- Fallback do Pixel para navegadores sem JS -->
+  <noscript>
+    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1283020813762735&ev=PageView&noscript=1" />
+  </noscript>
   <div
     class="relative w-full h-10 bg-success-green text-pure-white text-sm md:text-base py-2 flex items-center z-[60] overflow-hidden shadow-sm">
 
@@ -857,7 +859,6 @@
 
     </div>
   </footer>
-  <script src="src/js/loadCarrossel.js"></script>
 </body>
 
 </html>
