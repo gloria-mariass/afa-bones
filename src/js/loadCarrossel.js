@@ -36,7 +36,7 @@
                     <h3 class="uppercase text-xl font-bold text-industrial-black mb-1.5">${item.titulo}</h3>
                     <p class="text-xs sm:text-sm text-gray-500 font-medium mb-6">Pedido mínimo: <strong class="text-industrial-black font-bold">${item.quantidade_minima} unidades</strong></p>
                 </div>
-                <a onclick="if(typeof fbq !== 'undefined') fbq('track', 'Lead');" href="https://wa.me/5584996819098?text=Quero orçar um pedido de ${item.titulo} (mínimo de ${item.quantidade_minima} peças iguais)" target="_blank" class="flex items-center justify-center gap-2 bg-success-green hover:bg-success-green/90 text-pure-white font-bold py-3 px-10 rounded-xl transition duration-300 btn-shine text-sm sm:text-base shadow-sm hover:shadow">
+                <a onclick="if(typeof fbq !== 'undefined') fbq('track', 'Purchase');" href="https://wa.me/5584996819098?text=Quero orçar um pedido de ${item.titulo} (mínimo de ${item.quantidade_minima} peças iguais)" target="_blank" class="flex items-center justify-center gap-2 bg-success-green hover:bg-success-green/90 text-pure-white font-bold py-3 px-10 rounded-xl transition duration-300 btn-shine text-sm sm:text-base shadow-sm hover:shadow">
                     <img src="/svg/whatsapp.svg" alt="WhatsApp" class="w-5 h-5 shrink-0" />
                     <span>SOLICITAR ORÇAMENTO</span>
                 </a>

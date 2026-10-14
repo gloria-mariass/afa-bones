@@ -24,13 +24,14 @@
   <script type="module" src="/src/js/reviewsService.js"></script>
   <script type="module" src="/src/js/loadCarrossel.js"></script>
   <script type="module" src="/src/js/animation.js"></script>
+  <script type="module" src="/src/js/catalogo.js"></script>
 
   <!-- Meta Pixel Code -->
   <script>
     !function (f, b, e, v, n, t, s) {
       if (f.fbq) return; n = f.fbq = function () {
         n.callMethod ?
-        n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+          n.callMethod.apply(n, arguments) : n.queue.push(arguments)
       };
       if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
       n.queue = []; t = b.createElement(e); t.async = !0;
@@ -47,7 +48,8 @@
 <body class="min-h-screen relative">
   <!-- Fallback do Pixel para navegadores sem JS -->
   <noscript>
-    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1283020813762735&ev=PageView&noscript=1" />
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1283020813762735&ev=PageView&noscript=1" />
   </noscript>
   <div
     class="relative w-full h-10 bg-success-green text-pure-white text-sm md:text-base py-2 flex items-center z-[60] overflow-hidden shadow-sm">
@@ -261,7 +263,8 @@
 
   <!-- HERO SECTION -->
   <!-- Adicionei um bg-black na section para preencher as laterais em telas gigantes -->
-  <section class="relative bg-black w-full min-h-[700px] h-[110vh] max-h-[900px] flex items-center overflow-hidden">
+  <section class="relative bg-black w-full min-h-[700px] h-[110vh] max-h-[900px] flex items-center overflow-hidden"
+    id="home">
 
     <!-- Adicionei 'mx-auto' e 'max-w-[1920px]' na imagem -->
     <img src="src/img/banner.png" alt=""
@@ -301,10 +304,50 @@
             class="inline-block bg-success-green hover:bg-success-green/90 text-pure-white font-bold px-8 py-4 rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl btn-shine text-lg text-center shadow-md">
             ORÇAMENTO GRATUITO
           </a>
+
+          <!-- NOVO: Botão do Catálogo -->
+
+          <button
+            class="open-catalog-btn inline-block bg-transparent border-2 border-pure-white text-pure-white hover:bg-pure-white hover:text-black font-bold px-8 py-4 rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl text-lg text-center shadow-md">
+            VER CATÁLOGO
+          </button>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- ========================================== -->
+  <!-- MODAL DO CATÁLOGO (Coloque no final do body) -->
+  <!-- ========================================== -->
+  <div id="catalogModal"
+    class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 opacity-0 transition-opacity duration-300">
+
+    <!-- Container da Janelinha -->
+    <div id="catalogModalContent"
+      class="relative w-full max-w-4xl h-[85vh] bg-zinc-900 rounded-2xl shadow-2xl flex flex-col transform scale-95 transition-transform duration-300 overflow-hidden">
+
+      <!-- Cabeçalho (Botão de Fechar) -->
+      <div class="flex justify-between items-center p-4 border-b border-zinc-700 bg-zinc-800">
+        <h3 class="text-pure-white text-xl font-anton uppercase tracking-wide">Nosso Catálogo</h3>
+        <button id="closeCatalogBtn" class="text-zinc-400 hover:text-white transition-colors p-1"
+          aria-label="Fechar Catálogo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 256 256">
+            <path
+              d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z">
+            </path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Iframe do Google Drive -->
+      <div class="flex-grow w-full relative">
+        <!-- IMPORTANTE: Veja o passo 3 sobre como colocar a URL correta do Drive -->
+        <iframe src="https://drive.google.com/file/d/1X6zWndqsbVboWe86p59BbjosvESJlHIy/preview"
+          class="absolute inset-0 w-full h-full border-none" allow="autoplay">
+        </iframe>
+      </div>
+    </div>
+  </div>
 
   <!-- Seção de Produtos -->
   <section class="py-20 bg-gray-50 relative overflow-hidden" id="produtos" x-data="animarAoRolar()">
@@ -347,6 +390,15 @@
           </svg>
         </button>
 
+      </div>
+
+      <!-- NOVO: Botão do Catálogo (Fundo Vermelho) -->
+      <div class="mt-8 flex justify-center transition-all duration-300" :class="visible ? 'animate-drop' : 'opacity-0'"
+        style="animation-delay: 600ms;">
+        <button
+          class="open-catalog-btn inline-block bg-red-600 hover:bg-red-700 text-white font-bold px-10 py-4 rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl text-lg text-center shadow-md uppercase tracking-wide">
+          CATÁLOGO COMPLETO
+        </button>
       </div>
 
     </div>
@@ -773,16 +825,16 @@
               <a href="#produtos" class="hover:text-pure-white transition-colors">Nossos Produtos</a>
             </li>
             <li>
-              <a href="#processo" class="hover:text-pure-white transition-colors">Etapas do Processo</a>
+              <a href="#FAQ" class="hover:text-pure-white transition-colors">FAQ</a>
             </li>
             <li>
-              <a href="#instagram" class="hover:text-pure-white transition-colors">Nosso Instagram</a>
+              <a href="#marcas" class="hover:text-pure-white transition-colors">Parceiros</a>
             </li>
             <li>
               <a href="#avaliacoes" class="hover:text-pure-white transition-colors">Avaliações</a>
             </li>
             <li>
-              <a href="#faq" class="hover:text-pure-white transition-colors">FAQ</a>
+              <a href="#instagram" class="hover:text-pure-white transition-colors">Instagram</a>
             </li>
           </ul>
         </div>
