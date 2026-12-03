@@ -1,5 +1,4 @@
 (() => {
-    // 1. Configurações
     const CONFIG = {
         PRODUTOS_JSON_PATH: '/assets/produtos.json',
         INSTA_JSON_PATH: '/assets/post_instagram.json',
@@ -13,7 +12,6 @@
         AUTOPLAY_INTERVAL: 2000
     };
 
-    // 2. Serviço de Busca de Dados
     const DataService = {
         async fetchJSON(url) {
             const response = await fetch(url);
@@ -22,14 +20,22 @@
         }
     };
 
-    // 3. Templates (UI)
-    const createProductCard = (item) => {
+    // DISPARA O FETCH IMEDIATAMENTE (não espera o DOMContentLoaded)
+    const produtosPromise = DataService.fetchJSON(CONFIG.PRODUTOS_JSON_PATH);
+    const instaPromise = DataService.fetchJSON(CONFIG.INSTA_JSON_PATH);
+
+    // Adicionado parâmetro isPriority para priorizar as imagens que aparecem primeiro
+    const createProductCard = (item, isPriority = false) => {
         const tagDestaque = item.beneficios && item.beneficios.length > 0 ? item.beneficios[0] : 'Exclusivo';
+        const imgAttrs = isPriority 
+            ? 'fetchpriority="high" decoding="sync"' 
+            : 'loading="lazy" decoding="async"';
+
         return `
         <div class="flex-shrink-0 w-[85%] sm:w-[345px] snap-center bg-pure-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-1.5 hover:scale-[1.04] border border-gray-100 overflow-hidden flex flex-col group cursor-pointer">
             <div class="relative w-full h-64 overflow-hidden bg-gray-200">
                 <span class="absolute top-3 left-3 bg-red-600 text-white font-extrabold text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-md z-10">${tagDestaque}</span>
-                <img src="${item.imagem}" alt="${item.titulo}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <img src="${item.imagem}" alt="${item.titulo}" ${imgAttrs} class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
             </div>
             <div class="p-6 flex flex-col flex-grow items-center text-center justify-between">
                 <div class="w-full">
@@ -153,28 +159,25 @@
 
     // 5. Renderizador e Inicialização
     document.addEventListener('DOMContentLoaded', async () => {
-        
         // --- PRODUTOS ---
         try {
-            const produtos = await DataService.fetchJSON(CONFIG.PRODUTOS_JSON_PATH);
+            const produtos = await produtosPromise; // Já estava baixando em paralelo!
             const pContainer = document.querySelector(CONFIG.SELECTORS.PRODUTOS_CONTAINER);
             if (pContainer && produtos && produtos.length > 0) {
-                
-                // Trava de segurança: Se tiver poucos produtos, a gente dobra a base 
-                // para garantir que a tela não "veja" o teleporte acontecendo.
                 let baseArray = [...produtos];
                 while (baseArray.length < 5) {
                     baseArray = [...baseArray, ...produtos];
                 }
                 
                 const numItemsBase = baseArray.length;
-                
-                // Cria os 3 blocos: [Esquerda] [Centro] [Direita]
                 const fullArray = [...baseArray, ...baseArray, ...baseArray];
                 
-                pContainer.innerHTML = fullArray.map(createProductCard).join('');
+                // Dá prioridade alta apenas ao bloco do meio (onde o carrossel inicia)
+                pContainer.innerHTML = fullArray.map((item, index) => {
+                    const isBlocoCentral = index >= numItemsBase && index < (numItemsBase * 2);
+                    return createProductCard(item, isBlocoCentral);
+                }).join('');
                 
-                // Inicializa passando a quantidade do bloco base
                 CarouselManager.init(CONFIG.SELECTORS.PRODUTOS_CONTAINER, CONFIG.AUTOPLAY_INTERVAL, numItemsBase);
             }
         } catch (err) { 
@@ -183,7 +186,7 @@
 
         // --- INSTAGRAM ---
         try {
-            const insta = await DataService.fetchJSON(CONFIG.INSTA_JSON_PATH);
+            const insta = await instaPromise;
             const iContainer = document.querySelector(CONFIG.SELECTORS.INSTA_CONTAINER);
             const iCloneContainer = document.querySelector(CONFIG.SELECTORS.INSTA_CLONE_CONTAINER);
             
